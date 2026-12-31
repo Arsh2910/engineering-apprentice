@@ -1,0 +1,10 @@
+{
+  "id": "example-assignment-event",
+  "date": "2026-12-30T12:00:00Z",
+  "type": "assignment",
+  "assignmentId": "example-1",
+  "ticketId": "job-delivery",
+  "origin": "lab",
+  "difficulty": "foundation",
+  "focus": "investigation"
+}

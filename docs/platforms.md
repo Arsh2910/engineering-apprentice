@@ -4,7 +4,7 @@ The canonical skill is `.agents/skills/engineering-apprentice/`. Codex uses `.ag
 
 Official documentation, checked 2026-12-30
 
-- [OpenAI installation conventions](https://developers.openai.com/api/reference/cli)
+- [OpenAI Codex skill conventions](https://developers.openai.com/cookbook/examples/codex/iterating-development-workflows-with-codex)
 - [OpenCode skills](https://opencode.ai/docs/skills/)
 - [Claude Code skills](https://code.claude.com/docs/en/skills)
 

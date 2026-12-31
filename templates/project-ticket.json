@@ -1,0 +1,14 @@
+{
+  "id": "replace-with-ticket-id",
+  "context": "Describe the observed subsystem and business purpose.",
+  "problem": "Describe the verified behavior or explicitly label the hypothesis.",
+  "requirements": [],
+  "constraints": [],
+  "expected": "Describe the desired observable behavior.",
+  "acceptance": [],
+  "repository": "Learner-selected repository and relevant paths",
+  "tools": [],
+  "evaluation": [],
+  "evidence": [],
+  "unknowns": []
+}

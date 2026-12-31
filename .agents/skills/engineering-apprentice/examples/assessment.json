@@ -1,0 +1,13 @@
+{
+  "id": "example-assessment-event",
+  "date": "2026-12-30T12:10:00Z",
+  "type": "assessment",
+  "assignmentId": "example-1",
+  "dimension": "investigation",
+  "level": "developing",
+  "assistance": 1,
+  "confidence": "medium",
+  "evidence": "Illustration only. Learner traced the normal path after a conceptual hint.",
+  "source": "session notes, investigation attempt",
+  "rationale": "The failure window still needs a separate trace."
+}

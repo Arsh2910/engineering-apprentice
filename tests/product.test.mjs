@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { mkdtempSync, rmSync, readFileSync, existsSync } from 'node:fs';
+import { mkdtempSync, rmSync, readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { spawnSync } from 'node:child_process';
@@ -49,6 +49,13 @@ test('installer previews, copies each layout and refuses overwrite', () => {
       assert.equal(installed.status, 0, installed.stderr);
       assert.match(readFileSync(target, 'utf8'), /^---\nname: engineering-apprentice\ndescription: /);
       assert.notEqual(run(platform, root, '--write').status, 0);
+      writeFileSync(target, 'previous version');
+      const upgrade = run(platform, root, '--upgrade');
+      assert.equal(upgrade.status, 0, upgrade.stderr);
+      const backup = readdirSync(join(root, folder)).find(n => n.startsWith('engineering-apprentice-backup-'));
+      assert.ok(backup);
+      assert.equal(readFileSync(join(root, folder, backup, 'SKILL.md'), 'utf8'), 'previous version');
+      assert.match(readFileSync(target, 'utf8'), /^---\nname: engineering-apprentice/);
     }
     assert.notEqual(run('unknown', root).status, 0);
   } finally {

@@ -1,0 +1,17 @@
+{
+  "id": "job-delivery",
+  "context": "A report service records deliveries for queued jobs.",
+  "problem": "A retry after a lost acknowledgment can create duplicate delivery records.",
+  "requirements": ["Preserve normal delivery and acknowledgment", "Record one delivery per job across retries"],
+  "constraints": ["Use the existing in-memory store", "Do not add external services"],
+  "expected": "A retried job has one record and can be acknowledged.",
+  "acceptance": ["Baseline and acceptance tests pass after the change", "Explain the limits of the in-memory model"],
+  "repository": ".",
+  "tools": ["Node.js 20+", "node --test test/baseline.test.mjs", "node --test test/acceptance.test.mjs"],
+  "evaluation": ["Trace the failure window", "Justify the chosen approach", "Verify retries and distinct jobs"],
+  "extensions": {
+    "foundation": "Trace the normal path and the retry with the existing tests.",
+    "standard": "Compare two approaches and add a test for a second retry.",
+    "advanced": "Design a durable multi-worker version on paper and state its failure assumptions."
+  }
+}

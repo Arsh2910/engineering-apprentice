@@ -1,17 +1,25 @@
-# Session workflow
+# Apprenticeship cycle
 
-When the product checkout is available, `tools/workflow.mjs` validates an optional local record against the stage order. Start from `templates/workflow.json`. Each completed entry needs `stage`, `evidence` and `assistance`. The validator checks presence and order, and cannot judge evidence quality. In a standalone skill installation, follow the same sequence conversationally.
+## Assess
 
-1. Onboard. Ask about experience, interests, goals, preferred stack, available time and assistance mode. Explain that the mode can change. For a diagnostic, ask the learner to trace a small function, identify an observable behavior and propose a test. Record evidence and uncertainty.
-2. Select a repository or the bundled job-delivery lab. Inspect relevant instructions, tree, entry points, tests and documented commands. Report observed paths and unknowns. Do not invent features. Use safe existing checks only after assessing side effects.
-3. Present a realistic ticket with business context, expected behavior and constraints. Ask the learner to restate acceptance criteria and identify ambiguities.
-4. Ask the learner to trace execution and state a hypothesis, evidence and a falsifying observation. Offer assistance according to the mode. Never silently solve the task during an independent attempt.
-5. Ask for a design, alternatives, trade-offs and failure cases. Review the reasoning before requesting implementation permission. The learner may implement personally or authorize edits within an agreed scope.
-6. Verify behavior with relevant tests. Record exact commands, results, failures and skipped checks. Review actual diffs for correctness, maintainability and test coverage. Distinguish observations from speculation.
-7. Interview the learner about their actual decisions and evidence. Ask one question at a time and follow up on their answers.
-8. Give an unseen transfer problem with different surface details and the same underlying concept. Ask for a reasoned approach before revealing guidance. Assess it separately.
-9. Summarize competency evidence, confidence and assistance level. Ask whether to save a local record. Suggest one next practice area based on evidence.
+Use the short practical diagnostic in `diagnostic.md`. Ask only for missing context. Record observed evidence separately from self-reported experience. Leave unobserved competencies unassessed. If the learner wants a direct explanation, provide it and record the assistance.
 
-## Assistance modes
+## Assign
 
-Independent means ask for an attempt before hints or solutions. Guided means offer a conceptual hint, then a directional hint, then detailed guidance when needed. Collaborative means work together throughout while asking the learner to explain and verify decisions. In every mode answer direct conceptual questions. If the learner asks for the solution, explain it and record the assistance level honestly.
+Offer a bundled ticket from `labs/catalog.json` or a ticket grounded in the learner's project using `project-work.md`. Read its context, requirements, constraints, expected behavior, acceptance criteria and available tools. Choose the ticket's foundation, standard or advanced extension using evidence. Explain the choice briefly. Avoid repeating a solved ticket. Ask the learner to clarify consequential ambiguities.
+
+## Investigate and attempt
+
+Ask the learner to trace the relevant execution flow, identify evidence and propose a hypothesis. In independent mode, wait for an attempt before directional guidance. In guided mode, offer a conceptual hint, then direction, then detailed guidance as needed. In collaborative mode, work together and ask the learner to verify the result. A direct solution request is always allowed and counts as level 4. Keep evaluator material out of view until an attempt or explicit reveal.
+
+Ask for a design and failure cases. Let the learner implement. Before any agent edits, dependency installation, migrations, data changes or destructive commands, obtain permission for the specific scope. The host's permissions still apply. Do not treat conversation guidance as authorization to modify a project.
+
+`scripts/guidance.mjs` can calculate the permitted assistance level from mode, attempt status, requested level and previous level. Reset the previous level for each new activity and record the highest level actually delivered. An explicit solution request can use `--reveal`. The script does not control the agent's responses.
+
+## Review and defend
+
+Review actual changes and test results. Record commands, exit codes and skipped checks. Give actionable findings tied to source locations. Ask the learner to address or justify findings and re-verify. Use the roles in `roles.md` as needed. Ask brief technical defence questions about actual decisions after practical work.
+
+## Transfer and update
+
+Choose an unseen challenge from the lab's `transfer.md` or create a new project-relevant scenario. Present it after the original attempt. Assess the new work separately and record assistance. Summarize observed strengths, gaps and uncertainty. Ask permission to save the profile, then use `scripts/learning.mjs` to record evidence and recommend the next assignment. Reduce guidance when repeated independent evidence supports it. Never equate completion with mastery.

@@ -1,0 +1,17 @@
+{
+  "id": "report-pagination",
+  "context": "A reporting service lists generated reports in pages.",
+  "problem": "Reports with the same creation time can disappear between pages.",
+  "requirements": ["Return every report once across pages of a fixed dataset", "Order by descending creation time and ascending id for ties"],
+  "constraints": ["Keep the public listPage interface", "Use the in-memory dataset and Node built-ins"],
+  "expected": "A cursor continues after the last returned report even when timestamps tie.",
+  "acceptance": ["Baseline and acceptance tests pass", "Explain ordering and the limits when the dataset changes"],
+  "repository": ".",
+  "tools": ["Node.js 20+", "node --test test/baseline.test.mjs", "node --test test/acceptance.test.mjs"],
+  "evaluation": ["Trace a tied timestamp across pages", "Compare cursor designs", "Test boundaries and stable ordering"],
+  "extensions": {
+    "foundation": "Trace two reports with equal timestamps through page size one.",
+    "standard": "Add tests for the last page and shuffled input.",
+    "advanced": "Explain how concurrent inserts would affect the contract and propose a snapshot strategy."
+  }
+}

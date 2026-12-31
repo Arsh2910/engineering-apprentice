@@ -11,5 +11,6 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: ${{ matrix.node }}
-      - run: node --test tests/*.test.mjs
+      - run: node tools/test.mjs
       - run: node --test .agents/skills/engineering-apprentice/labs/job-delivery/test/baseline.test.mjs
+      - run: node --test .agents/skills/engineering-apprentice/labs/report-pagination/test/baseline.test.mjs

@@ -1,0 +1,14 @@
+[
+  {
+    "id": "job-delivery",
+    "lab": "job-delivery",
+    "ticket": "job-delivery/ticket.json",
+    "focus": ["investigation", "comprehension", "implementation", "ai-verification", "communication"]
+  },
+  {
+    "id": "report-pagination",
+    "lab": "report-pagination",
+    "ticket": "report-pagination/ticket.json",
+    "focus": ["testing", "decisions", "implementation", "comprehension", "ai-verification", "communication"]
+  }
+]

@@ -1,5 +1,6 @@
 import { readFileSync } from 'node:fs';
 import { pathToFileURL } from 'node:url';
+export { permittedAssistance } from '../.agents/skills/engineering-apprentice/scripts/guidance.mjs';
 
 export const stages = ['onboarding', 'diagnostic', 'repository', 'ticket', 'requirements', 'investigation', 'design', 'implementation', 'verification', 'review', 'interview', 'transfer', 'evaluation'];
 const modes = ['independent', 'guided', 'collaborative'];
@@ -14,16 +15,6 @@ export function nextStage(record) {
     if (!Number.isInteger(item.assistance) || item.assistance < 0 || item.assistance > 4) throw new Error(`Invalid assistance at stage ${index}`);
   });
   return stages[record.completed.length] ?? 'complete';
-}
-
-// The learner may explicitly request a solution in any mode.
-export function permittedAssistance({ mode, attempted = false, requested = 0, revealRequested = false, previous = 0 }) {
-  if (!modes.includes(mode) || !Number.isInteger(requested) || requested < 0 || requested > 4 || !Number.isInteger(previous) || previous < 0 || previous > 4) throw new Error('Invalid assistance request');
-  if (revealRequested) return 4;
-  if (requested === 4) return previous;
-  if (mode === 'independent' && !attempted) return previous;
-  if (mode === 'collaborative') return Math.max(previous, requested);
-  return Math.max(previous, Math.min(requested, previous + 1));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
